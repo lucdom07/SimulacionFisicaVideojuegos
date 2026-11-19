@@ -25,6 +25,14 @@
     <ClCompile Include="AnchoredSpring.cpp" />
     <ClCompile Include="ElasticBand.cpp" />
     <ClCompile Include="BuoyancyGenerator.cpp" />
+    <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp" />
+    <ClCompile Include="Practica5\EscenaJoints.cpp" />
+    <ClCompile Include="Practica5\EscenaSolidosRigidos.cpp" />
+    <ClCompile Include="Practica5\GravedadSR.cpp" />
+    <ClCompile Include="Practica5\SistemaSolidoRigido.cpp" />
+    <ClCompile Include="Practica5\SolidoRigido.cpp" />
+    <ClCompile Include="Practica5\TorbellinoSR.cpp" />
+    <ClCompile Include="Practica5\VientoSR.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -51,13 +59,20 @@
     <ClInclude Include="WindGenerator.h" />
     <ClInclude Include="WhirlGenerator.h" />
     <ClInclude Include="ExplosionGenerator.h" />
-    <ClInclude Include="Scene1.h" />
     <ClInclude Include="SpringGenerator.h" />
     <ClInclude Include="AnchoredSpring.h" />
-    <ClInclude Include="Scene2.h" />
     <ClInclude Include="ElasticBand.h" />
-    <ClInclude Include="Scene3.h" />
     <ClInclude Include="BuoyancyGenerator.h" />
+    <ClInclude Include="Practica5\EjerciciosCuaterniones.h" />
+    <ClInclude Include="Practica5\EscenaJoints.h" />
+    <ClInclude Include="Practica5\EscenaSolidosRigidos.h" />
+    <ClInclude Include="Practica5\GeneradorFuerzaSR.h" />
+    <ClInclude Include="Practica5\GravedadSR.h" />
+    <ClInclude Include="Practica5\RegistroFuerzasSR.hpp" />
+    <ClInclude Include="Practica5\SistemaSolidoRigido.h" />
+    <ClInclude Include="Practica5\SolidoRigido.h" />
+    <ClInclude Include="Practica5\TorbellinoSR.h" />
+    <ClInclude Include="Practica5\VientoSR.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

@@ -22,9 +22,6 @@
 // Para las escenas del curso, se incluyen los headers de las prácticas y la escena vacía
 #include "SceneManager.h"
 #include "EmptyScene.h"
-#include "Scene1.h"
-#include "Scene2.h"
-#include "Scene3.h"
 
 // Práctica 5
 #include "Practica5/EscenaSolidosRigidos.h"
@@ -112,9 +109,6 @@ void initPhysics(bool interactive)
 
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
-	SceneManager::instance().registerScene<Scene1>("Scene1");
-	SceneManager::instance().registerScene<Scene2>("Scene2");
-	SceneManager::instance().registerScene<Scene3>("Scene3");
 
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaVacia");
