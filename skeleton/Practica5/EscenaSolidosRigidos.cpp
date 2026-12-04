@@ -45,9 +45,19 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 		_activa = !_activa;
 		break;
 
+	case 'Z':
+		if (!_activa) break;
+		_sistema->activarViento(true);
+		break;
+
+	case 'X':
+		if (!_activa) break;
+		_sistema->activarTorbellino(true);
+		break;
+
 	case '1':
 		if (!_activa) break;
-			//_sistema->activarGravedad(true);
+			_sistema->activarGravedad(true);
 		break;
 
 

@@ -31,7 +31,8 @@ public:
 	// tener a la vez la gravedad automatica de PhysX (PxActorFlag::eDISABLE_GRAVITY) y esta activas,
 	// o el solido caera con el doble de aceleracion.
 	void activarGravedad(bool activa);
-	void activarViento(bool activa, Vector3 vel = Vector3(20.0f, 0.0f, 0.0f));
+	void activarViento(bool activa, Vector3 vel = Vector3(40.0f, 0.0f, 0.0f));
+	void activarTorbellino(bool activa, Vector3 c = Vector3(0.0f, 0.0f, 0.0f), float i = 20.0f);
 
 	inline const std::vector<SolidoRigido*>& getSolidos() const { return _solidos; }
 
@@ -62,6 +63,7 @@ protected:
 
 	bool _gravedadActiva;
 	bool _vientoActivo;
+	bool _torbellinoActivo;
 
 	Vector3 _origen;
 	Vector3 _velocidadMedia;
