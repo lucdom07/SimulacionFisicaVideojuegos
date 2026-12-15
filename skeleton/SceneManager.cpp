@@ -57,3 +57,9 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
         m_currentScene->keyPress(key, cameraTransform);
     }
 }
+
+void SceneManager::drawIMGUI() {
+    if (m_currentScene != nullptr) {
+        m_currentScene->drawIMGUI();
+    }
+}

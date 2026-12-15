@@ -4,7 +4,10 @@
 
 #include "core.hpp"
 #include "RenderUtils.hpp"
-
+#include "SceneManager.h"
+#include "imgui.h"
+#include "backends/imgui_impl_glut.h"
+#include "backends/imgui_impl_opengl2.h"
 
 using namespace physx;
 
@@ -49,11 +52,26 @@ namespace
 
 void motionCallback(int x, int y)
 {
+	ImGui_ImplGLUT_MotionFunc(x, y);
+	if (ImGui::GetIO().WantCaptureMouse)
+	{
+		sCamera->handleMouse(0, 0, x, y); // solo sincroniza la posición, no gira
+		return;
+	}
 	sCamera->handleMotion(x, y);
+}
+
+void passiveMotionCallback(int x, int y)
+{
+	ImGui_ImplGLUT_MotionFunc(x, y); // para el hover sin botón pulsado
 }
 
 void keyboardCallback(unsigned char key, int x, int y)
 {
+	ImGui_ImplGLUT_KeyboardFunc(key, x, y);
+	if (ImGui::GetIO().WantCaptureKeyboard)
+		return; // se está escribiendo en un campo de ImGui
+
 	if(key==27)
 		exit(0);
 
@@ -63,6 +81,7 @@ void keyboardCallback(unsigned char key, int x, int y)
 
 void mouseCallback(int button, int state, int x, int y)
 {
+	ImGui_ImplGLUT_MouseFunc(button, state, x, y);
 	sCamera->handleMouse(button, state, x, y);
 }
 
@@ -124,6 +143,22 @@ void renderCallback()
 	//	renderActors(&actors[0], static_cast<PxU32>(actors.size()), true, Vector4(1.0f, 0.0f, 0.0f, 1.0f));
 	//}
 
+	ImGui_ImplOpenGL2_NewFrame();
+	ImGui_ImplGLUT_NewFrame();
+
+	ImGui::GetIO().DisplaySize = ImVec2(
+		(float)glutGet(GLUT_WINDOW_WIDTH),
+		(float)glutGet(GLUT_WINDOW_HEIGHT));
+
+	ImGui::NewFrame();
+
+	SceneManager::instance().drawIMGUI();
+
+	ImGui::Render();
+	ImGuiIO& io = ImGui::GetIO();
+	glViewport(0, 0, (GLsizei)io.DisplaySize.x, (GLsizei)io.DisplaySize.y);
+	ImGui_ImplOpenGL2_RenderDrawData(ImGui::GetDrawData());
+
 	finishRender();
 }
 
@@ -131,23 +166,40 @@ void exitCallback(void)
 {
 	delete sCamera;
 	cleanupPhysics(true);
+
+	// Dear ImGui
+	ImGui_ImplOpenGL2_Shutdown();
+	ImGui_ImplGLUT_Shutdown();
+	ImGui::DestroyContext();
 }
 }
 
 void renderLoop()
 {
 	StartCounter();
-	sCamera = new Camera(PxVec3(50.0f, 50.0f, 50.0f), PxVec3(-0.6f,-0.2f,-0.7f));
+	sCamera = new Camera(PxVec3(50.0f, 50.0f, 50.0f), PxVec3(-0.6f, -0.2f, -0.7f));
 
 	setupDefaultWindow("Simulacion Fisica Videojuegos");
 	setupDefaultRenderState();
 
+	// Dear ImGui
+	IMGUI_CHECKVERSION();
+	ImGui::CreateContext();
+	ImGui::StyleColorsDark();
+	ImGui_ImplGLUT_Init();
+	ImGui_ImplOpenGL2_Init();
+
 	glutIdleFunc(idleCallback);
 	glutDisplayFunc(renderCallback);
 	glutKeyboardFunc(keyboardCallback);
+	glutKeyboardUpFunc(ImGui_ImplGLUT_KeyboardUpFunc);
+	glutSpecialFunc(ImGui_ImplGLUT_SpecialFunc);
+	glutSpecialUpFunc(ImGui_ImplGLUT_SpecialUpFunc);
 	glutMouseFunc(mouseCallback);
+	glutMouseWheelFunc(ImGui_ImplGLUT_MouseWheelFunc);
 	glutMotionFunc(motionCallback);
-	motionCallback(0,0);
+	glutPassiveMotionFunc(passiveMotionCallback);
+	motionCallback(0, 0);
 
 	atexit(exitCallback);
 

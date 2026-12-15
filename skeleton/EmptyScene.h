@@ -2,11 +2,12 @@
 
 #include "Scene.h"
 #include "RenderUtils.hpp"
+#include "UI.h"
 #include <vector>
 #include <iostream>
 class EmptyScene : public Scene {
 public:
-    explicit EmptyScene(std::string name) : Scene(std::move(name)) {}
+    explicit EmptyScene(std::string name) : Scene(std::move(name)), m_ui(new UI()) {}
 
     void init() override {
         //// Ejemplo: Creación de una esfera usando las utilidades de render existentes
@@ -35,7 +36,15 @@ public:
         //}
     }
 
+    void drawIMGUI() override {
+        if (m_ui)
+        {
+            m_ui->draw();
+        }
+    }
+
 private:
+    UI* m_ui;
     //physx::PxTransform m_transform;
     //RenderItem* m_renderItem{ nullptr };
 };

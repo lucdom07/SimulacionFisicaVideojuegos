@@ -28,6 +28,9 @@ public:
     // Método opcional que puede ser sobrescrito por escenas que lo necesiten.
     virtual void keyPress(unsigned char key, const physx::PxTransform& cameraTransform) {}
 
+    //Dibuja la UI de Dear ImGUI
+    virtual void drawIMGUI() {}
+
     // Devuelve el nombre identificador de la escena.
     [[nodiscard]] const std::string& getName() const { return m_name; }
 
