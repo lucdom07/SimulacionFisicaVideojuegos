@@ -10,13 +10,18 @@
 
 class Level1 : public Scene {
 public:
-    explicit Level1(std::string name) : Scene(std::move(name)), mUI(new UI()) {
+    explicit Level1(std::string name) : Scene(std::move(name)), mUI(new UI()), bactSys(nullptr) {
     }
 
     void init() override {
         // CREACIÓN SISTEMAS DE PARTÍCULAS
-        partSys.push_back(new ParticleSystem(true));
-        partSys[0]->addParticleGen(new ParticleGenerator(gameConfigs::BACTERIA_GEN_1));
+        bactSys = new ParticleSystem(true);
+        bactSys->addParticleGen(new ParticleGenerator(gameConfigs::BACTERIA_GEN_1));
+        partSys.push_back(bactSys);
+
+        petrolSys = new ParticleSystem(true);
+        petrolSys->addParticleGen(new ParticleGenerator(gameConfigs::PETROL_GEN_1));
+        partSys.push_back(petrolSys);
     }
 
     void update(double dt) override {
@@ -45,5 +50,7 @@ public:
 private:
     UI* mUI;
     std::vector<ParticleSystem*> partSys;
+    ParticleSystem* bactSys;
+    ParticleSystem* petrolSys;
 };
 
