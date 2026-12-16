@@ -4,7 +4,7 @@
 class ParticleGenerator
 {
 public:
-	ParticleGenerator(GeneratorConfig& config);
+	ParticleGenerator(const GeneratorConfig& config);
 	~ParticleGenerator() {};
 
 	bool isActive() { return active; };

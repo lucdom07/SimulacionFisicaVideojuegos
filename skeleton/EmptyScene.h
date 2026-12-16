@@ -7,7 +7,7 @@
 #include <iostream>
 class EmptyScene : public Scene {
 public:
-    explicit EmptyScene(std::string name) : Scene(std::move(name)), m_ui(new UI()) {}
+    explicit EmptyScene(std::string name) : Scene(std::move(name)) {}
 
     void init() override {
         //// Ejemplo: Creación de una esfera usando las utilidades de render existentes
@@ -36,15 +36,7 @@ public:
         //}
     }
 
-    void drawIMGUI() override {
-        if (m_ui)
-        {
-            m_ui->draw();
-        }
-    }
-
 private:
-    UI* m_ui;
     //physx::PxTransform m_transform;
     //RenderItem* m_renderItem{ nullptr };
 };

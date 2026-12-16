@@ -1,6 +1,7 @@
 #include <iostream>
 #include "Particle.h"
 #include "RenderUtils.hpp"
+#include "ParticleGenConfigs.h"
 
 Particle::Particle() : active(false), pose(physx::PxTransform(physx::PxVec3(Vector3D(0,0,0)))), lastPose(Vector3D(0, 0, 0)), 
 	vel(Vector3D(0, 0, 0)), acc(Vector3D(0,0,0)), f(Vector3D()), mass(0.f), invMass(0.f), lifeTime(0), lTimer(0), initSize(0.f) {
@@ -45,21 +46,21 @@ void Particle::acumulateForce(Vector3D F) {
 	f += F;
 }
 
-void Particle::configParticle(Vector3D pos, Vector3D pvel, Vector3D color, float m, float life, float size) {
-	pose = physx::PxTransform(physx::PxVec3(pos));
+void Particle::configParticle(ParticleConfig& config) {
+	pose = physx::PxTransform(physx::PxVec3(config.pos));
 	acc = Vector3D();
-	lastPose = pos;
-	vel = pvel; 
+	lastPose = config.pos;
+	vel = config.vel; 
 	acc = Vector3D();
-	initSize = size;
-	lifeTime = life; 
+	initSize = config.size;
+	lifeTime = config.life; 
 	lTimer = 0;
-	mass = m;
+	mass = config.mass;
 	invMass = 1 / mass;
 
 	if (renderItem) renderItem->release();
-	physx::PxShape* sphereShape = CreateShape(physx::PxSphereGeometry(size));
-	renderItem = new RenderItem(sphereShape, &pose, Vector4(color.x, color.y, color.z, 1.0f));
+	physx::PxShape* sphereShape = CreateShape(physx::PxSphereGeometry(config.size));
+	renderItem = new RenderItem(sphereShape, &pose, Vector4(config.color.x, config.color.y, config.color.z, 1.0f));
 	active = true;
 }
 

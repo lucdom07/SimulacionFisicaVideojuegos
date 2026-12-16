@@ -50,6 +50,12 @@ struct GaussianConfig {
 
 	float meanColorB;
 	float stddevColorB;
+
+	int meanHealth = 0;
+	int stddevHealth = 0;
+
+	int meanAttack = 0;
+	int stddevAttack = 0;
 };
 
 struct ParticleConfig {
@@ -59,6 +65,8 @@ struct ParticleConfig {
 	float life;
 	float size;
 	Vector3D color;
+	int health;
+	int attack;
 };
 
 struct GeneratorConfig {
@@ -66,7 +74,6 @@ struct GeneratorConfig {
 	UniformConfig uniform;
 	GaussianConfig gaussian;
 
-	Vector3D velDir;
 	float partMass;
 	float genTime;
 	int meanParts;

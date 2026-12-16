@@ -2,7 +2,7 @@
 #include <algorithm>
 #include "ParticleGenerator.h"
 
-ParticleGenerator::ParticleGenerator(GeneratorConfig& config) : 
+ParticleGenerator::ParticleGenerator(const GeneratorConfig& config) : 
 	active(true), distribType(config.distribType), uniform(config.uniform), gaussian(config.gaussian), partMass(config.partMass),
 	timer(0), genTime(config.genTime), meanParts(config.meanParts), varParts(config.varParts), 
 	emitRadius(config.emitRadius), emitTrans(config.emitTrans)
@@ -78,6 +78,19 @@ ParticleConfig ParticleGenerator::gaussianAttribs() {
 	std::normal_distribution<float> posDistrib(0, emitRadius);
 	Vector3D pPos(emitTrans.p.x + posDistrib(gen), emitTrans.p.y, emitTrans.p.z + posDistrib(gen));
 
+	int health = 0;
+	if (gaussian.stddevHealth > 0) {
+		std::normal_distribution<float> healthDistrib(gaussian.meanHealth, gaussian.stddevHealth);
+		health = std::roundf(healthDistrib(gen));
+	}
+
+
+	int attack = 0;
+	if (gaussian.stddevAttack > 0) {
+		std::normal_distribution<float> attackDistrib(gaussian.meanAttack, gaussian.stddevAttack);
+		attack = std::roundf(attackDistrib(gen));
+	}
+
 	return ParticleConfig{ pPos, partMass, dir.normalize() * velDistrib(gen), life, size,
-		Vector3D(r, g, b) };
+		Vector3D(r, g, b), health, attack };
 }

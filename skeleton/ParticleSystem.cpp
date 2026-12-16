@@ -1,13 +1,21 @@
 #include "ParticleSystem.h"
 #include "ParticleGenerator.h"
 #include "Particle.h"
+#include "GameParticle.h"
 #include "ForceRegistry.h"
 #include <iostream>
 
-ParticleSystem::ParticleSystem() : fReg(new ForceRegistry())
+ParticleSystem::ParticleSystem(bool useGameParts) : fReg(new ForceRegistry())
 {
-	for (int i = 0; i < N_PARTS; i++) {
-		particles.push_back(new Particle());
+	if (useGameParts) {
+		for (int i = 0; i < N_PARTS; i++) {
+			particles.push_back(new GameParticle());
+		}
+	}
+	else {
+		for (int i = 0; i < N_PARTS; i++) {
+			particles.push_back(new Particle());
+		}
 	}
 	firstInactive = particles.begin();
 }
@@ -71,5 +79,5 @@ void ParticleSystem::activateParticle(ParticleConfig config) {
 		if (firstInactive == particles.end()) firstInactive = particles.begin();
 		i++;
 	}
-	if (!(*firstInactive)->isActive()) (*firstInactive)->configParticle(config.pos, config.vel, config.color, config.mass, config.life, config.size);
+	if (!(*firstInactive)->isActive()) (*firstInactive)->configParticle(config);
 }

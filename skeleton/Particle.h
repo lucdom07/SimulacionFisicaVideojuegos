@@ -1,8 +1,11 @@
 #pragma once
 #include "PxPhysicsAPI.h"
 #include "Vector3D.h"
-
+struct ParticleConfig;
 class RenderItem;
+/// <summary>
+/// Clase de las partículas
+/// </summary>
 class Particle
 {
 public:
@@ -17,8 +20,8 @@ public:
 	RenderItem* getRendeItem() { return renderItem; };
 	bool isActive() { return active; };
 
-	void configParticle(Vector3D pos, Vector3D pvel, Vector3D color, float m, float life, float size);
-	void update(double dt);
+	virtual void configParticle(ParticleConfig& config);
+	virtual void update(double dt);
 	void cleanAcumulator();
 	void acumulateForce(Vector3D F);
 
@@ -27,7 +30,7 @@ public:
 
 	void changeMass(float m);
 protected:
-	//suma el delta time al contador de tiempo de vida de la partícula
+	// Suma el delta time al contador de tiempo de vida de la partícula
 	void countLifeTime(double t);
 	void decreaseOpacity(double t);
 	void decreaseSize(double t);

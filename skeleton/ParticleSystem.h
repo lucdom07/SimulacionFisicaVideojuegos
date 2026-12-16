@@ -9,7 +9,7 @@ struct GeneratorConfig;
 class ParticleSystem
 {
 public:
-	ParticleSystem();
+	ParticleSystem(bool useGameParts = false);
 	~ParticleSystem();
 
 	void update(double dt);
