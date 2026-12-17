@@ -26,7 +26,7 @@ private:
 	void generateParticles(double dt);
 	void activateParticle(ParticleConfig config);
 
-	const int N_PARTS = 1000;
+	const int N_PARTS = 500;
 	std::vector<Particle*> particles;
 	using particle_it = std::vector<Particle*>::iterator;
 	particle_it firstInactive;

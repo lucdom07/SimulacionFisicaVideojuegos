@@ -28,7 +28,7 @@ namespace gameConfigs
 			2, // media salud
 			0.1 // desviación salud
 		},
-		0.1f, // masa
+		0.01f, // masa
 		0.3f, // tiempo de generación
 		5, // media de partículas
 		2, // varianza de partículas
@@ -58,7 +58,7 @@ namespace gameConfigs
 			1, // media salud
 			0.1 // desviación salud
 		},
-		0.1f, // masa
+		10.f, // masa
 		0.3f, // tiempo de generación
 		10, // media de partículas
 		2, // varianza de partículas

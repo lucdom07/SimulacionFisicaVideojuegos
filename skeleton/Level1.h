@@ -11,19 +11,25 @@
 
 class Level1 : public Scene {
 public:
-    explicit Level1(std::string name) : Scene(std::move(name)), mUI(new UI()), collSys(new CollisionSystem()), bactSys(nullptr) {
+    explicit Level1(std::string name) : Scene(std::move(name)), mUI(nullptr), collSys(nullptr), bactSys(nullptr) {
     }
 
     void init() override {
+        mUI = new UI();
+        collSys = new CollisionSystem();
+
         // CREACIÓN SISTEMAS DE PARTÍCULAS
         bactSys = new ParticleSystem(true);
-        bactSys->addParticleGen(new ParticleGenerator(gameConfigs::BACTERIA_GEN_1));
+        bactGen = new ParticleGenerator(gameConfigs::BACTERIA_GEN_1);
+        bactSys->addParticleGen(bactGen);
+        bactSys->setParticleGenState(bactGen, false);
         partSys.push_back(bactSys);
 
         petrolSys = new ParticleSystem(true);
         petrolSys->addParticleGen(new ParticleGenerator(gameConfigs::PETROL_GEN_1));
         partSys.push_back(petrolSys);
 
+        // Registro de partículas en el sistema de colisiones
         std::vector<Particle*> bactParts = bactSys->getParticles();
         std::vector<Particle*> petrolParts = petrolSys->getParticles();
         for (Particle* b : bactParts) {
@@ -31,6 +37,9 @@ public:
                 collSys->registerPair(b, p);
             }
         }
+
+        // Añade los botones de organismos disponibles en el nivel a la UI de ImGUI
+        mUI->addOrganismButton("Bacteria", bactSys, bactGen);
     }
 
     void update(double dt) override {
@@ -49,6 +58,7 @@ public:
             delete p;
         }
         delete collSys;
+        delete mUI;
     }
 
     void drawIMGUI() override {
@@ -63,7 +73,10 @@ private:
     CollisionSystem* collSys;
 
     std::vector<ParticleSystem*> partSys;
+
     ParticleSystem* bactSys;
+    ParticleGenerator* bactGen;
+
     ParticleSystem* petrolSys;
 };
 
