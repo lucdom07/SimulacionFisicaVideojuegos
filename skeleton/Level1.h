@@ -26,7 +26,10 @@ public:
         partSys.push_back(bactSys);
 
         petrolSys = new ParticleSystem(ParticleSystem::POLLUTANT);
-        petrolSys->addParticleGen(new ParticleGenerator(gameConfigs::PETROL_GEN_1));
+        petrolGen = new ParticleGenerator(gameConfigs::PETROL_GEN_1);
+        petrolSys->addParticleGen(petrolGen);
+        petrolSys->setParticleGenState(petrolGen, false);
+        petrolSys->generateParticles(petrolGen, 300);
         partSys.push_back(petrolSys);
 
         // Registro de partículas en el sistema de colisiones
@@ -78,5 +81,6 @@ private:
     ParticleGenerator* bactGen;
 
     ParticleSystem* petrolSys;
+    ParticleGenerator* petrolGen;
 };
 

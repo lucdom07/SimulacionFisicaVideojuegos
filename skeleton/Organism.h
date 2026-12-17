@@ -1,17 +1,13 @@
 #pragma once
-#include "Particle.h"
+#include "GameParticle.h"
+/// <summary>
+/// Clase para los organismos del juego
+/// </summary>
 struct ParticleConfig;
 class Organism :
-    public Particle
+    public GameParticle
 {
 public:
-    Organism() : Particle(), mHealth(0) {};
-
-    int getHealth() { return mHealth; };
-
-    void update(double dt) override;
-    void configParticle(ParticleConfig& config) override;
-protected:
-    int mHealth;
+    Organism() : GameParticle() {};
 };
 

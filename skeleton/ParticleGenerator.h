@@ -11,8 +11,8 @@ public:
 	void setActive(bool state) { active = state; };
 
 	void update(double t, std::vector<ParticleConfig>& configs);
-protected:
 	void generateNewPartConfigs(std::vector<ParticleConfig>& configs);
+protected:
 	ParticleConfig uniformAttribs();
 	ParticleConfig gaussianAttribs();
 

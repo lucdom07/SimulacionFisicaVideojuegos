@@ -22,7 +22,8 @@ public:
 	void setParticleGenState(ParticleGenerator* g, bool active);
 	bool getForceGenState(ForceGenerator* f);
 	void setForceGenState(ForceGenerator* f, bool active);
-
+	// Genera partículas de forma manual. Necesario para crear contaminantes como los charcos de petróleo al principio del juego
+	void generateParticles(ParticleGenerator* g, int nParts);
 private:
 	void generateParticles(double dt);
 	void activateParticle(ParticleConfig config);

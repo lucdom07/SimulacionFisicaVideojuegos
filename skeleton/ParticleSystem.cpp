@@ -78,6 +78,15 @@ void ParticleSystem::generateParticles(double dt) {
 	}
 }
 
+void ParticleSystem::generateParticles(ParticleGenerator* g, int nParts) {
+	std::vector<ParticleConfig> newParticles;
+	for (int i = 0; i < nParts; i++) {
+		g->generateNewPartConfigs(newParticles);
+	}
+	for (ParticleConfig& config : newParticles) {
+		activateParticle(config);
+	}
+}
 void ParticleSystem::activateParticle(ParticleConfig config) {
 	int i = 0;
 	while ((*firstInactive)->isActive() && i < N_PARTS) {

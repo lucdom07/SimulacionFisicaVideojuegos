@@ -12,19 +12,19 @@ ParticleGenerator::ParticleGenerator(const GeneratorConfig& config) :
 void ParticleGenerator::update(double t, std::vector<ParticleConfig>& configs) {
 	timer += t;
 	if (timer >= genTime) {
-		generateNewPartConfigs(configs);
+		std::random_device rd;
+		std::mt19937 gen(rd());
+		std::uniform_int_distribution<> partsDistrib(-varParts, varParts);
+		int nParts = (meanParts + partsDistrib(gen));
+		for (int i = 0; i < nParts; i++) {
+			generateNewPartConfigs(configs);
+		}
 		timer = 0.f;
 	}
 }
 
 void ParticleGenerator::generateNewPartConfigs(std::vector<ParticleConfig>& configs) {
-	std::random_device rd;
-	std::mt19937 gen(rd());
-	std::uniform_int_distribution<> partsDistrib(-varParts, varParts);
-	int nParts = (meanParts + partsDistrib(gen));
-	for (int i = 0; i < nParts; i++) {
-		(distribType == GAUSSIAN) ? configs.push_back(gaussianAttribs()) : configs.push_back(uniformAttribs());
-	}
+	(distribType == GAUSSIAN) ? configs.push_back(gaussianAttribs()) : configs.push_back(uniformAttribs());
 }
 
 ParticleConfig ParticleGenerator::uniformAttribs() {
@@ -84,6 +84,12 @@ ParticleConfig ParticleGenerator::gaussianAttribs() {
 		health = std::roundf(healthDistrib(gen));
 	}
 
+	int attack = 0;
+	if (gaussian.stddevAttack > 0) {
+		std::normal_distribution<float> attackDistrib(gaussian.meanAttack, gaussian.stddevAttack);
+		attack = std::roundf(attackDistrib(gen));
+	}
+
 	return ParticleConfig{ pPos, partMass, dir.normalize() * velDistrib(gen), life, size,
-		Vector3D(r, g, b), health };
+		Vector3D(r, g, b), health, attack };
 }

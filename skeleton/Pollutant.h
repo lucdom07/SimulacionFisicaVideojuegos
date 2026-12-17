@@ -1,13 +1,15 @@
 #pragma once
-#include "Particle.h"
+#include "GameParticle.h"
 struct ParticleConfig;
+/// <summary>
+/// Clase para los contaminantes del juego
+/// </summary>
 class Pollutant :
-    public Particle
+    public GameParticle
 {
 public:
-    Pollutant() : Particle() {};
+    Pollutant() : GameParticle() {};
 
-    void update(double dt) override;
     void onCollision() override;
 };
 

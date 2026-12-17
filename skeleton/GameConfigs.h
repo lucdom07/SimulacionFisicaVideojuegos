@@ -11,13 +11,13 @@ namespace gameConfigs
 		UniformConfig{ // Configuración distribución uniforme
 		},
 		GaussianConfig{ // Configuración distribución gaussiana
-			Vector3(-1, 0, 0), // dirección de velocidad media
-			Vector3(0.1, 0.0001, 0.1), //desviación dirección velocidad
-			10.f, // magnitud velocidad media
+			Vector3(0, 0, 0), // dirección de velocidad media
+			Vector3(1, 0.0001, 1), //desviación dirección velocidad
+			3.f, // magnitud velocidad media
 			0.1f, // desviación magnitud velocidad
 			15.f, // media tiempo de vida
 			1.f, // desviación tiempo de vida
-			1.f, // media tamaño
+			0.5f, // media tamaño
 			0.1f, // desviación tamaño
 			0.1f, // media color rojo
 			0.1f, // desviación color rojo
@@ -26,7 +26,9 @@ namespace gameConfigs
 			0.2f, // media color azul
 			0.1f, // desviación color azul
 			2, // media salud
-			0.1 // desviación salud
+			0.1, // desviación salud
+			1, // media ataque
+			0.1 // desviación ataque
 		},
 		0.01f, // masa
 		0.3f, // tiempo de generación
@@ -43,7 +45,7 @@ namespace gameConfigs
 		GaussianConfig{ // Configuración distribución gaussiana
 			Vector3(0, 0, 0), // dirección de velocidad media
 			Vector3(0.1, 0.0001, 0.1), //desviación dirección velocidad
-			0.5f, // magnitud velocidad media
+			0.1f, // magnitud velocidad media
 			0.1f, // desviación magnitud velocidad
 			100000000.f, // media tiempo de vida
 			1.f, // desviación tiempo de vida
