@@ -10,7 +10,8 @@ struct GeneratorConfig;
 class ParticleSystem
 {
 public:
-	ParticleSystem(bool useGameParts = false);
+	enum ParticleType { DEFAULT, ORGANISM, POLLUTANT };
+	ParticleSystem(ParticleType type = DEFAULT);
 	~ParticleSystem();
 
 	std::vector<Particle*>& getParticles() { return particles; };

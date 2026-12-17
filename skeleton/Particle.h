@@ -28,6 +28,7 @@ public:
 	void acumulateForce(Vector3D F);
 	void integrateEuler(double t);
 	virtual void integrateSemiEuler(double t);
+	void deactivate();
 
 	void changeMass(float m);
 protected:

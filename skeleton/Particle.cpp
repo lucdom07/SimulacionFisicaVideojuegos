@@ -113,3 +113,11 @@ void Particle::decreaseSize(double t) {
 	physx::PxShape* sphereShape = CreateShape(physx::PxSphereGeometry(newSize));
 	renderItem = new RenderItem(sphereShape, &pose, currColor);
 }
+
+void Particle::deactivate() {
+	active = false;
+	lTimer = 0.f;
+	if (renderItem) renderItem->release();
+	physx::PxShape* shape = CreateShape(physx::PxSphereGeometry(0.0001f));
+	renderItem = new RenderItem(shape, &pose, Vector4(0.f, 0.f, 0.f, 0.f));
+}

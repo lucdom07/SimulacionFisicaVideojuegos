@@ -19,13 +19,13 @@ public:
         collSys = new CollisionSystem();
 
         // CREACIÓN SISTEMAS DE PARTÍCULAS
-        bactSys = new ParticleSystem(true);
+        bactSys = new ParticleSystem(ParticleSystem::ORGANISM);
         bactGen = new ParticleGenerator(gameConfigs::BACTERIA_GEN_1);
         bactSys->addParticleGen(bactGen);
         bactSys->setParticleGenState(bactGen, false);
         partSys.push_back(bactSys);
 
-        petrolSys = new ParticleSystem(true);
+        petrolSys = new ParticleSystem(ParticleSystem::POLLUTANT);
         petrolSys->addParticleGen(new ParticleGenerator(gameConfigs::PETROL_GEN_1));
         partSys.push_back(petrolSys);
 

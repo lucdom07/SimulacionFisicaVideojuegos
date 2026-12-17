@@ -42,8 +42,9 @@
     <ClCompile Include="external\imgui\backends\imgui_impl_glut.cpp" />
     <ClCompile Include="external\imgui\backends\imgui_impl_opengl2.cpp" />
     <ClCompile Include="Level1.cpp" />
-    <ClCompile Include="GameParticle.cpp" />
     <ClCompile Include="CollisionSystem.cpp" />
+    <ClCompile Include="Organism.cpp" />
+    <ClCompile Include="Pollutant.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -87,8 +88,9 @@
     <ClInclude Include="UI.h" />
     <ClInclude Include="Level1.h" />
     <ClInclude Include="GameConfigs.h" />
-    <ClInclude Include="GameParticle.h" />
     <ClInclude Include="CollisionSystem.h" />
+    <ClInclude Include="Organism.h" />
+    <ClInclude Include="Pollutant.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

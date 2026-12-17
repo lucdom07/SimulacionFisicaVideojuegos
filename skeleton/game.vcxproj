@@ -277,13 +277,14 @@
     <ClCompile Include="external\imgui\imgui_tables.cpp" />
     <ClCompile Include="external\imgui\imgui_widgets.cpp" />
     <ClCompile Include="ForceRegistry.cpp" />
-    <ClCompile Include="GameParticle.cpp" />
     <ClCompile Include="GravityGenerator.cpp" />
     <ClCompile Include="Level1.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Organism.cpp" />
     <ClCompile Include="Particle.cpp" />
     <ClCompile Include="ParticleGenerator.cpp" />
     <ClCompile Include="ParticleSystem.cpp" />
+    <ClCompile Include="Pollutant.cpp" />
     <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp" />
     <ClCompile Include="Practica5\EscenaJoints.cpp" />
     <ClCompile Include="Practica5\EscenaSolidosRigidos.cpp" />
@@ -315,9 +316,10 @@
     <ClInclude Include="ForceGenerator.h" />
     <ClInclude Include="ForceRegistry.h" />
     <ClInclude Include="GameConfigs.h" />
-    <ClInclude Include="GameParticle.h" />
     <ClInclude Include="GravityGenerator.h" />
     <ClInclude Include="Level1.h" />
+    <ClInclude Include="Organism.h" />
+    <ClInclude Include="Pollutant.h" />
     <ClInclude Include="Practica5\EjerciciosCuaterniones.h" />
     <ClInclude Include="Practica5\EscenaJoints.h" />
     <ClInclude Include="Practica5\EscenaSolidosRigidos.h" />
