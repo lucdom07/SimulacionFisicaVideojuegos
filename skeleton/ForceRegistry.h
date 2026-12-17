@@ -6,10 +6,6 @@ class ForceGenerator;
 class ForceRegistry
 {
 public:
-	struct PartForces {
-		Particle* particle;
-		ForceGenerator* forceGen;
-	};
 	ForceRegistry() {};
 	~ForceRegistry() {};
 	bool getForceState(ForceGenerator* f) { return activeForces[f]; };

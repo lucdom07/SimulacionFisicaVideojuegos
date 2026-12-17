@@ -4,6 +4,7 @@ class ParticleGenerator;
 class Particle;
 class ForceRegistry;
 class ForceGenerator;
+class CollisionSystem;
 struct ParticleConfig;
 struct GeneratorConfig;
 class ParticleSystem
@@ -12,12 +13,15 @@ public:
 	ParticleSystem(bool useGameParts = false);
 	~ParticleSystem();
 
+	std::vector<Particle*>& getParticles() { return particles; };
+
 	void update(double dt);
 	void addParticleGen(ParticleGenerator* g);
 	void addForce(ForceGenerator* f);
 	void setParticleGenState(ParticleGenerator* g, bool active);
 	bool getForceGenState(ForceGenerator* f);
 	void setForceGenState(ForceGenerator* f, bool active);
+
 private:
 	void generateParticles(double dt);
 	void activateParticle(ParticleConfig config);

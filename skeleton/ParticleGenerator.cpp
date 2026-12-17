@@ -84,13 +84,6 @@ ParticleConfig ParticleGenerator::gaussianAttribs() {
 		health = std::roundf(healthDistrib(gen));
 	}
 
-
-	int attack = 0;
-	if (gaussian.stddevAttack > 0) {
-		std::normal_distribution<float> attackDistrib(gaussian.meanAttack, gaussian.stddevAttack);
-		attack = std::roundf(attackDistrib(gen));
-	}
-
 	return ParticleConfig{ pPos, partMass, dir.normalize() * velDistrib(gen), life, size,
-		Vector3D(r, g, b), health, attack };
+		Vector3D(r, g, b), health };
 }

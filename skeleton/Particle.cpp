@@ -38,6 +38,11 @@ void Particle::update(double dt) {
 	decreaseSize(dt);
 }
 
+bool Particle::checkCollision(Particle* other) {
+	if (!(active && other->isActive())) return false;
+	renderItem->checkCollision(other->getRendeItem());
+}
+
 void Particle::cleanAcumulator() {
 	f = Vector3D();
 }

@@ -5,12 +5,13 @@
 #include "ParticleSystem.h"
 #include "ParticleGenerator.h"
 #include "GameConfigs.h"
+#include "CollisionSystem.h"
 #include <vector>
 #include <iostream>
 
 class Level1 : public Scene {
 public:
-    explicit Level1(std::string name) : Scene(std::move(name)), mUI(new UI()), bactSys(nullptr) {
+    explicit Level1(std::string name) : Scene(std::move(name)), mUI(new UI()), collSys(new CollisionSystem()), bactSys(nullptr) {
     }
 
     void init() override {
@@ -22,12 +23,21 @@ public:
         petrolSys = new ParticleSystem(true);
         petrolSys->addParticleGen(new ParticleGenerator(gameConfigs::PETROL_GEN_1));
         partSys.push_back(petrolSys);
+
+        std::vector<Particle*> bactParts = bactSys->getParticles();
+        std::vector<Particle*> petrolParts = petrolSys->getParticles();
+        for (Particle* b : bactParts) {
+            for (Particle* p : petrolParts) {
+                collSys->registerPair(b, p);
+            }
+        }
     }
 
     void update(double dt) override {
         for (ParticleSystem* s : partSys) {
             s->update(dt);
         }
+        collSys->checkCollision();
     }
 
     void keyPress(unsigned char key, const physx::PxTransform& camera) override {
@@ -38,6 +48,7 @@ public:
         for (ParticleSystem* p : partSys) {
             delete p;
         }
+        delete collSys;
     }
 
     void drawIMGUI() override {
@@ -49,6 +60,8 @@ public:
 
 private:
     UI* mUI;
+    CollisionSystem* collSys;
+
     std::vector<ParticleSystem*> partSys;
     ParticleSystem* bactSys;
     ParticleSystem* petrolSys;

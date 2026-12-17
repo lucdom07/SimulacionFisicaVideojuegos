@@ -53,13 +53,13 @@ public:
 
 	Vector3D getDimensions() {
 		if (shape->getGeometryType() == physx::PxGeometryType::eSPHERE) {
-			float radius = shape->getGeometry().sphere().radius;
+			float radius = shape->getGeometry().sphere().radius * 2;
 			return Vector3D(radius, radius, radius);
 		}
 		else {
-			float width = shape->getGeometry().box().halfExtents.x;
-			float height = shape->getGeometry().box().halfExtents.y;
-			float depth = shape->getGeometry().box().halfExtents.z;
+			float width = shape->getGeometry().box().halfExtents.x * 2;
+			float height = shape->getGeometry().box().halfExtents.y * 2;
+			float depth = shape->getGeometry().box().halfExtents.z * 2;
 			return Vector3D(width, height, depth);
 		}
 	}

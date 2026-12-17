@@ -8,15 +8,16 @@ class GameParticle :
     public Particle
 {
 public:
-    GameParticle() : Particle(), mAttack(0), mHealth(0) {};
+    GameParticle() : Particle(), mHealth(0) {};
 
     int getHealth() { return mHealth; };
-    int getAttack() { return mAttack; };
 
     void update(double dt) override;
     void configParticle(ParticleConfig& config) override;
+    void onCollision() override;
 protected:
+    void deactivate();
+
     int mHealth;
-    int mAttack;
 };
 

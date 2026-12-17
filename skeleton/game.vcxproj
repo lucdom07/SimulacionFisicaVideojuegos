@@ -266,6 +266,7 @@
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BuoyancyGenerator.cpp" />
     <ClCompile Include="callbacks.cpp" />
+    <ClCompile Include="CollisionSystem.cpp" />
     <ClCompile Include="ElasticBand.cpp" />
     <ClCompile Include="ExplosionGenerator.cpp" />
     <ClCompile Include="external\imgui\backends\imgui_impl_glut.cpp" />
@@ -306,6 +307,7 @@
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BuoyancyGenerator.h" />
     <ClInclude Include="callbacks.hpp" />
+    <ClInclude Include="CollisionSystem.h" />
     <ClInclude Include="core.hpp" />
     <ClInclude Include="ElasticBand.h" />
     <ClInclude Include="EmptyScene.h" />

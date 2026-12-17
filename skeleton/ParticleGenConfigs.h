@@ -52,10 +52,7 @@ struct GaussianConfig {
 	float stddevColorB;
 
 	int meanHealth = 0;
-	int stddevHealth = 0;
-
-	int meanAttack = 0;
-	int stddevAttack = 0;
+	float stddevHealth = 0.0;
 };
 
 struct ParticleConfig {
