@@ -1,13 +1,21 @@
 #pragma once
 #include "GameParticle.h"
+
+struct ParticleConfig;
 /// <summary>
 /// Clase para los organismos del juego
 /// </summary>
-struct ParticleConfig;
 class Organism :
     public GameParticle
 {
 public:
-    Organism() : GameParticle() {};
+    Organism() : GameParticle(), mCanEat(false) {};
+
+    void setEatingState(bool val) { mCanEat = val; };
+
+    void onCollision(Particle* other) override;
+    void configParticle(ParticleConfig& config) override;
+private:
+    bool mCanEat;
 };
 

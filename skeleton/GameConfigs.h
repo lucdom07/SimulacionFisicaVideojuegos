@@ -5,6 +5,16 @@
 /// </summary>
 namespace gameConfigs
 {
+	// struct de las condiciones ambientales del nivel
+	struct Ambience {
+		float oxygen;
+	};
+
+	// struct de intervalos de condiciones ambientales
+	struct AmbienceIntervals {
+		std::pair<float, float> oxygenInter;
+	};
+
 	// ORGANISMOS
 	const GeneratorConfig BACTERIA_GEN_1{
 		GAUSSIAN, //Tipo de distribución
@@ -38,6 +48,11 @@ namespace gameConfigs
 		physx::PxTransform(Vector3(10,0,0)) //transform del emisor
 	};
 
+	const AmbienceIntervals BACTERIA_1_INTER{
+		{ 20.f, 30.f } // oxígeno
+	};
+
+	// CONTAMINANTES
 	const GeneratorConfig PETROL_GEN_1{
 		GAUSSIAN, //Tipo de distribución
 		UniformConfig{ // Configuración distribución uniforme

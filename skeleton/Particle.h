@@ -23,7 +23,7 @@ public:
 	virtual void configParticle(ParticleConfig& config);
 	virtual void update(double dt);
 	bool checkCollision(Particle* other);
-	virtual void onCollision() {};
+	virtual void onCollision(Particle* other) {};
 	void cleanAcumulator();
 	void acumulateForce(Vector3D F);
 	void integrateEuler(double t);

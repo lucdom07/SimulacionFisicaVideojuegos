@@ -9,6 +9,7 @@ public:
 
 	bool isActive() { return active; };
 	void setActive(bool state) { active = state; };
+	Vector3& getEmitPos() { return emitTrans.p; };
 
 	void update(double t, std::vector<ParticleConfig>& configs);
 	void generateNewPartConfigs(std::vector<ParticleConfig>& configs);

@@ -12,8 +12,9 @@ public:
     int getHealth() { return mHealth; };
     int getAttack() { return mAttack; };
 
-    void update(double dt) override;
     void configParticle(ParticleConfig& config) override;
+    void receiveDamage(int damage);
+
 protected:
     int mHealth;
     int mAttack;
