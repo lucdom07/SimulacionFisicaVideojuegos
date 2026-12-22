@@ -45,6 +45,8 @@
     <ClCompile Include="Organism.cpp" />
     <ClCompile Include="Pollutant.cpp" />
     <ClCompile Include="GameParticle.cpp" />
+    <ClCompile Include="RigidSolidSystem.cpp" />
+    <ClCompile Include="RigidSolidGenerator.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -93,6 +95,8 @@
     <ClInclude Include="Pollutant.h" />
     <ClInclude Include="GameParticle.h" />
     <ClInclude Include="LevelScene.h" />
+    <ClInclude Include="RigidSolidSystem.h" />
+    <ClInclude Include="RigidSolidGenerator.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

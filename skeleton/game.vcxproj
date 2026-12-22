@@ -296,8 +296,10 @@
     <ClCompile Include="RenderUtils.cpp" />
     <ClCompile Include="Render\Camera.cpp" />
     <ClCompile Include="Render\Render.cpp" />
+    <ClCompile Include="RigidSolidGenerator.cpp" />
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="RigidSolidSystem.cpp" />
     <ClCompile Include="SpringGenerator.cpp" />
     <ClCompile Include="UI.cpp" />
     <ClCompile Include="WhirlGenerator.cpp" />
@@ -339,8 +341,10 @@
     <ClInclude Include="RenderUtils.hpp" />
     <ClInclude Include="Render\Camera.h" />
     <ClInclude Include="Render\Render.h" />
+    <ClInclude Include="RigidSolidGenerator.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
+    <ClInclude Include="RigidSolidSystem.h" />
     <ClInclude Include="SpringGenerator.h" />
     <ClInclude Include="UI.h" />
     <ClInclude Include="Vector3D.h" />
