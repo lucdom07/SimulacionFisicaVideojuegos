@@ -47,6 +47,8 @@
     <ClCompile Include="GameParticle.cpp" />
     <ClCompile Include="RigidSolidSystem.cpp" />
     <ClCompile Include="RigidSolidGenerator.cpp" />
+    <ClCompile Include="SolidRigidScene.cpp" />
+    <ClCompile Include="AestheticSRScene.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -97,6 +99,8 @@
     <ClInclude Include="LevelScene.h" />
     <ClInclude Include="RigidSolidSystem.h" />
     <ClInclude Include="RigidSolidGenerator.h" />
+    <ClInclude Include="SolidRigidScene.h" />
+    <ClInclude Include="AestheticSRScene.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

@@ -262,6 +262,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AestheticSRScene.cpp" />
     <ClCompile Include="AnchoredSpring.cpp" />
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BuoyancyGenerator.cpp" />
@@ -300,12 +301,14 @@
     <ClCompile Include="Scene.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="RigidSolidSystem.cpp" />
+    <ClCompile Include="SolidRigidScene.cpp" />
     <ClCompile Include="SpringGenerator.cpp" />
     <ClCompile Include="UI.cpp" />
     <ClCompile Include="WhirlGenerator.cpp" />
     <ClCompile Include="WindGenerator.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AestheticSRScene.h" />
     <ClInclude Include="AnchoredSpring.h" />
     <ClInclude Include="Bullet.h" />
     <ClInclude Include="BuoyancyGenerator.h" />
@@ -345,6 +348,7 @@
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="RigidSolidSystem.h" />
+    <ClInclude Include="SolidRigidScene.h" />
     <ClInclude Include="SpringGenerator.h" />
     <ClInclude Include="UI.h" />
     <ClInclude Include="Vector3D.h" />

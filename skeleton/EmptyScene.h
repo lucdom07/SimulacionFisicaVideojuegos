@@ -2,7 +2,6 @@
 
 #include "Scene.h"
 #include "RenderUtils.hpp"
-#include "UI.h"
 #include <vector>
 #include <iostream>
 class EmptyScene : public Scene {

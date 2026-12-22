@@ -1,0 +1,21 @@
+#pragma once
+#include "SolidRigidScene.h"
+class AestheticSRScene :
+    public SolidRigidScene
+{
+public:
+public:
+    AestheticSRScene();
+    ~AestheticSRScene() {};
+
+    void init(PxPhysics* physics, PxScene* scene) override;
+    void update(float t) override;
+    void cleanup() override;
+    void keyPress(unsigned char key) override;
+private:
+    SolidoRigido* createFloor(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, Vector4 color);
+
+    RigidSolidSystem* _sistema;
+    SolidoRigido* _suelo;
+};
+
