@@ -262,6 +262,7 @@
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AestheticScene.cpp" />
     <ClCompile Include="AestheticSRScene.cpp" />
     <ClCompile Include="AnchoredSpring.cpp" />
     <ClCompile Include="Bullet.cpp" />
@@ -308,6 +309,7 @@
     <ClCompile Include="WindGenerator.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AestheticScene.h" />
     <ClInclude Include="AestheticSRScene.h" />
     <ClInclude Include="AnchoredSpring.h" />
     <ClInclude Include="Bullet.h" />

@@ -10,7 +10,7 @@ void AestheticSRScene::init(PxPhysics* physics, PxScene* scene)
 {
 	SolidRigidScene::init(physics, scene);
 	_sistema = new RigidSolidSystem(physics, scene);
-	_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
+	//_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
 }
 
 void AestheticSRScene::update(float t)

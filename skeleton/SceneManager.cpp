@@ -51,6 +51,10 @@ void SceneManager::keyPress(unsigned char key, const physx::PxTransform& cameraT
         changeScene("EscenaVacia");
         return; // Consumimos el evento para que no interfiera con la escena
     }
+    else if (key == 'q') {
+        changeScene("Debug");
+        return; // Consumimos el evento para que no interfiera con la escena
+    }
     else if (key == '1') {
         changeScene("Level1");
         return; // Consumimos el evento para que no interfiera con la escena

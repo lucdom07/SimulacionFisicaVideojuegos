@@ -23,13 +23,14 @@
 #include "SceneManager.h"
 #include "EmptyScene.h"
 #include "Level1.h"
+#include "AestheticScene.h"
 
 // Práctica 5
 #include "Practica5/EscenaSolidosRigidos.h"
 #include "Practica5/EjerciciosCuaterniones.h"
 
 // Escena propia sólidos rígidos
-#include "SolidRigidScene.h"
+#include "AestheticSRScene.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -61,7 +62,7 @@ ContactReportCallback gContactReportCallback;
 EscenaSolidosRigidos gEscenaP5;
 EjerciciosCuaterniones gEjerciciosP5;
 
-SolidRigidScene gSolidRigidScene;
+AestheticSRScene gAestheticSR;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -112,11 +113,12 @@ void initPhysics(bool interactive)
 	gScene = gPhysics->createScene(sceneDesc);
 	gEscenaP5.init(gPhysics, gScene);
 	gEjerciciosP5.init(gPhysics, gScene);
-	gSolidRigidScene.init(gPhysics, gScene);
+	gAestheticSR.init(gPhysics, gScene);
 
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
 	SceneManager::instance().registerScene<Level1>("Level1");
+	SceneManager::instance().registerScene<AestheticScene>("Debug");
 
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaVacia");
@@ -139,7 +141,7 @@ void stepPhysics(bool interactive, double t)
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
 		gEscenaP5.update(static_cast<float>(gFixedTimestep));
-		gSolidRigidScene.update(static_cast<float>(gFixedTimestep));
+		gAestheticSR.update(static_cast<float>(gFixedTimestep));
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
@@ -159,7 +161,7 @@ void cleanupPhysics(bool interactive)
 	PX_UNUSED(interactive);
 	gEscenaP5.cleanup();
 	gEjerciciosP5.cleanup();
-	gSolidRigidScene.cleanup();
+	gAestheticSR.cleanup();
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
 		gScene->release();
@@ -206,7 +208,7 @@ void keyPress(unsigned char key, const PxTransform& camera)
 	PX_UNUSED(camera);
 	gEscenaP5.keyPress(key);
 	gEjerciciosP5.keyPress(key);
-	gSolidRigidScene.keyPress(key);
+	gAestheticSR.keyPress(key);
 	SceneManager::instance().keyPress(key, camera);
 }
 
