@@ -6,19 +6,24 @@
 
 void UI::draw() {
     ImGui::Begin("My DearImGui Window");
-    ImGui::Text("hello, world");
-    if (ImGui::SliderFloat("Oxygen", &mScene->getAmbience().oxygen, 0.f, 100.f)) {
+    ImGui::Text("Condiciones ambientales");
+    if (ImGui::SliderFloat("Oxígeno", &mScene->getAmbience().oxygen, 0.f, 100.f)) {
         mScene->checkNewAmbience();
     }
+    ImGui::Text("Organismos");
+    ImGui::SameLine();
     for (OrganismButton& org : organismsButtons) {
         if (ImGui::Button(org.text.c_str())) {
             org.system->setParticleGenState(org.generator, true);
         }
     }
+    
     if (orgSys["Bacteria"].second->isActive()) {
         Vector3& pos = orgSys["Bacteria"].second->getEmitPos();
-        ImGui::SliderFloat("Bacteria x position", &pos.x, -200.f, 200.f);
-        ImGui::SliderFloat("Bacteria z position", &pos.z, -200.f, 200.f);
+        static float dragPos[2] = { pos.x, pos.z };
+        ImGui::DragFloat2("Posición generación de bacterias", dragPos, 0.2f, -300.f, 300.f);
+        pos.x = dragPos[0];
+        pos.z = dragPos[1];
     }
     ImGui::End();
 }

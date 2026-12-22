@@ -25,7 +25,7 @@ namespace gameConfigs
 			Vector3(1, 0.0001, 1), //desviación dirección velocidad
 			3.f, // magnitud velocidad media
 			0.1f, // desviación magnitud velocidad
-			15.f, // media tiempo de vida
+			5.f, // media tiempo de vida
 			1.f, // desviación tiempo de vida
 			0.5f, // media tamaño
 			0.1f, // desviación tamaño

@@ -46,7 +46,6 @@ public:
 
     void checkNewAmbience() override {
         bool bactEat = mAmbience.oxygen >= bactAmbInter.oxygenInter.first && mAmbience.oxygen <= bactAmbInter.oxygenInter.second;
-        std::cout << bactEat << '\n';
         // Si los cambios ambientales no afectan al estado de la bacteria, salimos y evitamos hacer un bucle innecesario
         if (mCurrBactEating == bactEat) return;
         mCurrBactEating = bactEat;
