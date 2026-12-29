@@ -3,7 +3,7 @@
 
 SolidRigidScene::SolidRigidScene()
 {
-	_activa = false;
+	_active = false;
 	_physics = nullptr;
 	_scene = nullptr;
 }

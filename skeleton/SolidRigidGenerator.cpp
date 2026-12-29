@@ -1,6 +1,6 @@
-#include "RigidSolidGenerator.h"
+#include "SolidRigidGenerator.h"
 
-RigidSolidGenerator::RigidSolidGenerator(PxPhysics* physics, PxScene* scene) : _u(-1.0f, 1.0f)
+SolidRigidGenerator::SolidRigidGenerator(PxPhysics* physics, PxScene* scene) : _u(-1.0f, 1.0f)
 {
 	_physics = physics;
 	_scene = scene;
@@ -13,12 +13,12 @@ RigidSolidGenerator::RigidSolidGenerator(PxPhysics* physics, PxScene* scene) : _
 	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
 }
 
-void RigidSolidGenerator::setDensidad(float densidad)
+void SolidRigidGenerator::setDensidad(float densidad)
 {
 	_densidad = densidad > 0.05f ? densidad : 0.05f;
 }
 
-SolidoRigido* RigidSolidGenerator::updateGenerator(float t) {
+SolidoRigido* SolidRigidGenerator::updateGenerator(float t) {
 	_tiempoDesdeUltimo += t;
 	if (_active && _tiempoDesdeUltimo > _frecuencia) {
 		_tiempoDesdeUltimo = 0.0f;
@@ -27,7 +27,7 @@ SolidoRigido* RigidSolidGenerator::updateGenerator(float t) {
 	return nullptr;
 }
 
-SolidoRigido* RigidSolidGenerator::generadorSR()
+SolidoRigido* SolidRigidGenerator::generadorSR()
 {
 	// Probad a cambiar estas dos constantes para ver como afecta.
 	const float media = 0.0f;
@@ -44,7 +44,7 @@ SolidoRigido* RigidSolidGenerator::generadorSR()
 	return nuevo;
 }
 
-SolidoRigido* RigidSolidGenerator::crearCajaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, float densidad, Vector4 color, float vidaMax)
+SolidoRigido* SolidRigidGenerator::crearCajaDinamica(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, float densidad, Vector4 color, float vidaMax)
 {
 	// Creamos el solido rigido (SR) de Physx segun lo visto en la teoria.
 	PxRigidDynamic* actor = physics->createRigidDynamic(pose);

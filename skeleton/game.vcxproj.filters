@@ -45,8 +45,8 @@
     <ClCompile Include="Organism.cpp" />
     <ClCompile Include="Pollutant.cpp" />
     <ClCompile Include="GameParticle.cpp" />
-    <ClCompile Include="RigidSolidSystem.cpp" />
-    <ClCompile Include="RigidSolidGenerator.cpp" />
+    <ClCompile Include="SolidRigidSystem.cpp" />
+    <ClCompile Include="SolidRigidGenerator.cpp" />
     <ClCompile Include="SolidRigidScene.cpp" />
     <ClCompile Include="AestheticSRScene.cpp" />
     <ClCompile Include="AestheticScene.cpp" />
@@ -98,8 +98,8 @@
     <ClInclude Include="Pollutant.h" />
     <ClInclude Include="GameParticle.h" />
     <ClInclude Include="LevelScene.h" />
-    <ClInclude Include="RigidSolidSystem.h" />
-    <ClInclude Include="RigidSolidGenerator.h" />
+    <ClInclude Include="SolidRigidSystem.h" />
+    <ClInclude Include="SolidRigidGenerator.h" />
     <ClInclude Include="SolidRigidScene.h" />
     <ClInclude Include="AestheticSRScene.h" />
     <ClInclude Include="AestheticScene.h" />

@@ -6,13 +6,13 @@
 #include "Practica5/RegistroFuerzasSR.hpp"
 
 class SolidoRigido;
-class RigidSolidGenerator;
+class SolidRigidGenerator;
 class RegistroFuerzasSR;
-class RigidSolidSystem
+class SolidRigidSystem
 {
 public:
-	RigidSolidSystem(PxPhysics* physics, PxScene* scene);
-	~RigidSolidSystem();
+	SolidRigidSystem(PxPhysics* physics, PxScene* scene);
+	~SolidRigidSystem();
 
 	// Genera (si toca), aplica fuerzas y limpia los solidos muertos. Llamadlo cada frame antes de gScene->simulate().
 	void update(float t);
@@ -22,9 +22,9 @@ public:
 	// ninguno lo esta: un solido nuevo usa la gravedad automatica de PhysX hasta que activeis la manual).
 	void agregar(SolidoRigido* solido);
 
-	void addGenerator(RigidSolidGenerator* g);
+	void addGenerator(SolidRigidGenerator* g);
 	void addForce(GeneradorFuerzaSR* f);
-	void activateGenerator(RigidSolidGenerator* g, bool activa);
+	void activateGenerator(SolidRigidGenerator* g, bool activa);
 	void activateForce(GeneradorFuerzaSR* f, bool active);
 
 	inline const std::vector<SolidoRigido*>& getSolidos() const { return _solidos; }
@@ -38,7 +38,7 @@ protected:
 	PxScene* _scene;
 
 	std::vector<SolidoRigido*> _solidos;
-	std::vector<RigidSolidGenerator*> _gens;
+	std::vector<SolidRigidGenerator*> _gens;
 	std::unordered_map<GeneradorFuerzaSR*, bool> _forces;
 
 	RegistroFuerzasSR _registro;

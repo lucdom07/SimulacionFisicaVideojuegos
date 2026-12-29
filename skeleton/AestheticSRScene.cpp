@@ -9,13 +9,16 @@ AestheticSRScene::AestheticSRScene()
 void AestheticSRScene::init(PxPhysics* physics, PxScene* scene)
 {
 	SolidRigidScene::init(physics, scene);
-	_sistema = new RigidSolidSystem(physics, scene);
-	//_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
+	_sistema = new SolidRigidSystem(physics, scene);
+}
+
+void AestheticSRScene::start() {
+	_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
 }
 
 void AestheticSRScene::update(float t)
 {
-	if (!_activa) return;
+	if (!_active) return;
 	_sistema->update(t);
 }
 
@@ -29,13 +32,13 @@ void AestheticSRScene::keyPress(unsigned char key)
 {
 	switch (toupper(key)) {
 	case 'Y':
-		_activa = !_activa;
+		_active = !_active;
 		break;
 	case '0':
-		if (!_activa) break;
+		if (!_active) break;
 		delete _sistema;
 		delete _suelo;
-		_sistema = new RigidSolidSystem(_physics, _scene);
+		_sistema = new SolidRigidSystem(_physics, _scene);
 		_suelo = nullptr;
 		break;
 	default:

@@ -1,22 +1,22 @@
-#include "RigidSolidSystem.h"
-#include "RigidSolidGenerator.h"
+#include "SolidRigidSystem.h"
+#include "SolidRigidGenerator.h"
 
-RigidSolidSystem::RigidSolidSystem(PxPhysics* physics, PxScene* scene)
+SolidRigidSystem::SolidRigidSystem(PxPhysics* physics, PxScene* scene)
 {
 	_physics = physics;
 	_scene = scene;
 }
 
-RigidSolidSystem::~RigidSolidSystem()
+SolidRigidSystem::~SolidRigidSystem()
 {
 	for (auto s : _solidos) delete s;
 	_solidos.clear();
 }
 
-void RigidSolidSystem::update(float t)
+void SolidRigidSystem::update(float t)
 {
 	
-	for (RigidSolidGenerator* g : _gens) {
+	for (SolidRigidGenerator* g : _gens) {
 		if (g->isActive()) {
 			SolidoRigido* s = g->updateGenerator(t);
 			if (s) agregar(s);
@@ -40,7 +40,7 @@ void RigidSolidSystem::update(float t)
 	}
 }
 
-void RigidSolidSystem::agregar(SolidoRigido* solido)
+void SolidRigidSystem::agregar(SolidoRigido* solido)
 {
 	_solidos.push_back(solido);
 	for (auto [force, active] : _forces) {
@@ -48,20 +48,20 @@ void RigidSolidSystem::agregar(SolidoRigido* solido)
 	}
 }
 
-void RigidSolidSystem::addGenerator(RigidSolidGenerator* g) {
+void SolidRigidSystem::addGenerator(SolidRigidGenerator* g) {
 	_gens.push_back(g);
 }
 
-void RigidSolidSystem::addForce(GeneradorFuerzaSR* f) {
+void SolidRigidSystem::addForce(GeneradorFuerzaSR* f) {
 	_forces.insert({ f, true });
 }
 
-void RigidSolidSystem::activateGenerator(RigidSolidGenerator* g, bool activa)
+void SolidRigidSystem::activateGenerator(SolidRigidGenerator* g, bool activa)
 {
 	g->setActive(activa);
 }
 
-void RigidSolidSystem::activateForce(GeneradorFuerzaSR* f, bool activa)
+void SolidRigidSystem::activateForce(GeneradorFuerzaSR* f, bool activa)
 {
 	_forces[f] = activa;
 }

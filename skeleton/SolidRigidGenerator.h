@@ -2,11 +2,11 @@
 #include <random>
 #include "Practica5/SolidoRigido.h"
 
-class RigidSolidGenerator
+class SolidRigidGenerator
 {
 public:
-	RigidSolidGenerator(PxPhysics* physics, PxScene* scene);
-	~RigidSolidGenerator() {};
+	SolidRigidGenerator(PxPhysics* physics, PxScene* scene);
+	~SolidRigidGenerator() {};
 
 	bool isActive() { return _active; };
 	void setActive(bool state) { _active = state; };

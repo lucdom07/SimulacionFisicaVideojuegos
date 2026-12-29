@@ -1,6 +1,8 @@
 #pragma once
 
 #include "Scene.h"
+#include "SolidRigidScene.h"
+
 #include <memory>
 #include <unordered_map>
 #include <string>
@@ -24,6 +26,15 @@ public:
         m_factories[name] = [name]() { return std::make_unique<T>(name); };
     }
 
+    // Registra una escena concreta T con un identificador de nombre.
+    // T debe derivar de SolidRigidScene.
+    template <typename T>
+    void registerSRScene(const std::string& name) {
+        m_SRfactories[name] = std::make_shared<T>();
+    }
+
+    void initSRScenes(physx::PxPhysics* physics, physx::PxScene* scene);
+
     // Solicita el cambio de escena. El cambio se aplicará de forma diferida
     // durante la próxima llamada a update() para evitar modificar la escena
     // actual mientras se itera sobre ella.
@@ -46,8 +57,12 @@ private:
 
     // Map de fábricas que crean instancias de Scene identificadas por nombre.
     std::unordered_map<std::string, std::function<std::unique_ptr<Scene>()>> m_factories;
+    // Map de fábricas que crean instancias de SolidRigidScene identificadas por nombre.
+    std::unordered_map<std::string, std::shared_ptr<SolidRigidScene>> m_SRfactories;
     // Escena actualmente activa.
     std::unique_ptr<Scene> m_currentScene{ nullptr };
+    // Escena de sólidos rígidos actualmente activa.
+    std::shared_ptr<SolidRigidScene> m_SRcurrentScene{ nullptr };
     // Nombre de la escena pendiente de cargar y flag para indicar cambio.
     std::string m_pendingSceneName;
     bool m_hasPendingChange{ false };

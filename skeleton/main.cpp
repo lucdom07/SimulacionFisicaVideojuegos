@@ -111,14 +111,20 @@ void initPhysics(bool interactive)
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
-	gEscenaP5.init(gPhysics, gScene);
-	gEjerciciosP5.init(gPhysics, gScene);
-	gAestheticSR.init(gPhysics, gScene);
+	//gEscenaP5.init(gPhysics, gScene);
+	//gEjerciciosP5.init(gPhysics, gScene);
+	//gAestheticSR.init(gPhysics, gScene);
 
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
 	SceneManager::instance().registerScene<Level1>("Level1");
 	SceneManager::instance().registerScene<AestheticScene>("Debug");
+
+	//Registrar escenas sólidos rígidos
+	SceneManager::instance().registerSRScene<AestheticSRScene>("Debug");
+
+	// Inicializar escenas sólidos rígidos
+	SceneManager::instance().initSRScenes(gPhysics, gScene);
 
 	// Cargar la escena inicial
 	SceneManager::instance().changeScene("EscenaVacia");
@@ -140,8 +146,8 @@ void stepPhysics(bool interactive, double t)
 	// This loop allows for multiple physics steps if the accumulated time exceeds the fixed timestep
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
-		gEscenaP5.update(static_cast<float>(gFixedTimestep));
-		gAestheticSR.update(static_cast<float>(gFixedTimestep));
+		//gEscenaP5.update(static_cast<float>(gFixedTimestep));
+		//gAestheticSR.update(static_cast<float>(gFixedTimestep));
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
@@ -159,9 +165,9 @@ void stepPhysics(bool interactive, double t)
 void cleanupPhysics(bool interactive)
 {
 	PX_UNUSED(interactive);
-	gEscenaP5.cleanup();
-	gEjerciciosP5.cleanup();
-	gAestheticSR.cleanup();
+	//gEscenaP5.cleanup();
+	//gEjerciciosP5.cleanup();
+	//gAestheticSR.cleanup();
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
 		gScene->release();
@@ -206,9 +212,9 @@ void cleanupPhysics(bool interactive)
 void keyPress(unsigned char key, const PxTransform& camera)
 {
 	PX_UNUSED(camera);
-	gEscenaP5.keyPress(key);
-	gEjerciciosP5.keyPress(key);
-	gAestheticSR.keyPress(key);
+	//gEscenaP5.keyPress(key);
+	//gEjerciciosP5.keyPress(key);
+	//gAestheticSR.keyPress(key);
 	SceneManager::instance().keyPress(key, camera);
 }
 
