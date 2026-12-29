@@ -1,6 +1,6 @@
 #include "GameParticle.h"
 #include "ParticleGenConfigs.h"
-#include "RenderUtils.hpp"
+#include "../RenderUtils.hpp"
 
 void GameParticle::configParticle(ParticleConfig& config) {
 	Particle::configParticle(config);

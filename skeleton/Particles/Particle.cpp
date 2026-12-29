@@ -1,6 +1,6 @@
 #include <iostream>
 #include "Particle.h"
-#include "RenderUtils.hpp"
+#include "../RenderUtils.hpp"
 #include "ParticleGenConfigs.h"
 
 Particle::Particle() : active(false), pose(physx::PxTransform(physx::PxVec3(Vector3D(0,0,0)))), lastPose(Vector3D(0, 0, 0)), 

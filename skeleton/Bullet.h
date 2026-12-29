@@ -1,5 +1,5 @@
 #pragma once
-#include "Particle.h"
+#include "./Particles/Particle.h"
 // Clase para los proyectiles
 class Bullet : public Particle
 {

@@ -21,16 +21,16 @@
 #include <iostream>
 // Para las escenas del curso, se incluyen los headers de las prácticas y la escena vacía
 #include "SceneManager.h"
-#include "EmptyScene.h"
-#include "Level1.h"
-#include "AestheticScene.h"
+#include "./Scenes/EmptyScene.h"
+#include "./Scenes/Level1.h"
+#include "./Scenes/AestheticScene.h"
 
 // Práctica 5
 #include "Practica5/EscenaSolidosRigidos.h"
 #include "Practica5/EjerciciosCuaterniones.h"
 
 // Escena propia sólidos rígidos
-#include "AestheticSRScene.h"
+#include "./SRScenes/AestheticSRScene.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking

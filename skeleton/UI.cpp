@@ -1,8 +1,8 @@
 #include "UI.h"
 #include "imgui.h"
-#include "ParticleSystem.h"
-#include "ParticleGenerator.h"
-#include "LevelScene.h"
+#include "./Particles/ParticleSystem.h"
+#include "./Particles/ParticleGenerator.h"
+#include "./Scenes/LevelScene.h"
 
 void UI::draw() {
     ImGui::Begin("My DearImGui Window");

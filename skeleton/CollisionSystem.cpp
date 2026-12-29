@@ -1,5 +1,5 @@
 #include "CollisionSystem.h"
-#include "Particle.h"
+#include "./Particles/Particle.h"
 
 void CollisionSystem::registerPair(Particle* a, Particle* b) {
 	registry.push_back({ a, b });

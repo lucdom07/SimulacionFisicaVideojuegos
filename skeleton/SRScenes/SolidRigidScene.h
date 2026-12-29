@@ -1,6 +1,6 @@
 #pragma once
-#include "Practica5/SolidoRigido.h"
-#include "SolidRigidSystem.h"
+#include "../Practica5/SolidoRigido.h"
+#include "../SolidRigid/SolidRigidSystem.h"
 
 /// <summary>
 /// Clase base de escena de sólidos rígidos para facilitar el manejo de escenas de este tipo

@@ -1,6 +1,6 @@
 #include "ForceRegistry.h"
-#include "ForceGenerator.h"
-#include "Particle.h"
+#include "./Forces/ForceGenerator.h"
+#include "./Particles/Particle.h"
 
 void ForceRegistry::registerPair(Particle* p, ForceGenerator* f) {
 	registry[p].push_back(f);

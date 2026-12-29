@@ -3,7 +3,7 @@
 #include "Particle.h"
 #include "Organism.h"
 #include "Pollutant.h"
-#include "ForceRegistry.h"
+#include "../ForceRegistry.h"
 #include <iostream>
 
 ParticleSystem::ParticleSystem(ParticleType type) : fReg(new ForceRegistry())

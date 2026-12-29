@@ -1,5 +1,5 @@
 #pragma once
-#include "ParticleGenConfigs.h"
+#include "./Particles/ParticleGenConfigs.h"
 /// <summary>
 /// Struct de las configuraciones iniciales del juego
 /// </summary>

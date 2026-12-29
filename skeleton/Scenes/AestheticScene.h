@@ -1,12 +1,12 @@
 #pragma once
 #include "Scene.h"
-#include "RenderUtils.hpp"
+#include "../RenderUtils.hpp"
 #include <vector>
 #include <iostream>
-#include "Particle.h"
-#include "BuoyancyGenerator.h"
-#include "GravityGenerator.h"
-#include "ForceRegistry.h"
+#include "../Particles/Particle.h"
+#include "../Forces/BuoyancyGenerator.h"
+#include "../Forces/GravityGenerator.h"
+#include "../ForceRegistry.h"
 class AestheticScene : public Scene {
 public:
     explicit AestheticScene(std::string name) : Scene(std::move(name)), fReg(nullptr) {

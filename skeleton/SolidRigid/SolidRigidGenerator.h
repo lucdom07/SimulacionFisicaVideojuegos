@@ -1,6 +1,6 @@
 #pragma once
 #include <random>
-#include "Practica5/SolidoRigido.h"
+#include "../Practica5/SolidoRigido.h"
 
 class SolidRigidGenerator
 {

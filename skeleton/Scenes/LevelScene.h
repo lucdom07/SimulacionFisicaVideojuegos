@@ -2,11 +2,11 @@
 #include "Scene.h"
 #include "RenderUtils.hpp"
 #include "UI.h"
-#include "ParticleSystem.h"
-#include "ParticleGenerator.h"
+#include "../Particles/ParticleSystem.h"
+#include "../Particles/ParticleGenerator.h"
 #include "GameConfigs.h"
 #include "CollisionSystem.h"
-#include "Organism.h"
+#include "../Particles/Organism.h"
 #include <vector>
 #include <iostream>
 

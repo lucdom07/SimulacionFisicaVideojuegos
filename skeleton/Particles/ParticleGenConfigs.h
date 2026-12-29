@@ -1,7 +1,7 @@
 #pragma once
 #include "PxPhysicsAPI.h"
-#include "core.hpp"
-#include "Vector3D.h"
+#include "../core.hpp"
+#include "../Vector3D.h"
 
 enum Distribution { UNIFORM, GAUSSIAN };
 

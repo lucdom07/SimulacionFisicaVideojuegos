@@ -1,6 +1,6 @@
 #pragma once
 #include "PxPhysicsAPI.h"
-#include "Vector3D.h"
+#include "../Vector3D.h"
 struct ParticleConfig;
 class RenderItem;
 /// <summary>

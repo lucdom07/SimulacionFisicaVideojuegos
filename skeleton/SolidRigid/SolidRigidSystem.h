@@ -2,8 +2,8 @@
 #include <vector>
 #include <random>
 #include <unordered_map>
-#include "Practica5/SolidoRigido.h"
-#include "Practica5/RegistroFuerzasSR.hpp"
+#include "../Practica5/SolidoRigido.h"
+#include "../Practica5/RegistroFuerzasSR.hpp"
 
 class SolidoRigido;
 class SolidRigidGenerator;

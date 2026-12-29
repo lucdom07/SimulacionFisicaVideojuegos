@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Scene.h"
-#include "SolidRigidScene.h"
+#include "./Scenes/Scene.h"
+#include "./SRScenes/SolidRigidScene.h"
 
 #include <memory>
 #include <unordered_map>
