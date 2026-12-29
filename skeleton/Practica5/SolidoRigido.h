@@ -16,6 +16,7 @@ public:
 	inline PxRigidDynamic* comprobarDinamico() const { return _actor->is<PxRigidDynamic>(); }
 	inline PxRigidActor* getActor() const { return _actor; }
 	inline Vector3 getPosicion() const { return _actor->getGlobalPose().p; }
+	inline RenderItem* getRenderItem() const { return _renderItem; }
 
 	inline void actualizarVida(float t) { _vida += t; }
 	// Si vidaMax es negativa el solido no muere nunca por tiempo (p.ej. un suelo estatico).

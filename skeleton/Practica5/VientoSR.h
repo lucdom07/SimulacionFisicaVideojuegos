@@ -4,7 +4,8 @@
 // Fuerza proporcional a la velocidad del solido relativa al aire (a mayor diferencia de velocidad, mas empuje).
 class VientoSR : public GeneradorFuerzaSR {
 public:
-	VientoSR(Vector3 vel = Vector3(40.0f, 0.0f, 0.0f), float k1 = 5.f, float k2 = 0.f);
+	VientoSR(Vector3D dimArea, Vector3D pos, Vector3 vel, float k1, float k2 = 0.f);
+	~VientoSR();
 
 	void updateForce(SolidoRigido* solido) override;
 
@@ -12,6 +13,9 @@ public:
 	inline Vector3 getVelocidad() const { return _vel; }
 
 protected:
+	RenderItem* _renderItem;
+	physx::PxTransform _windTrans;
+
 	Vector3 _vel;
 	float _k1;
 	float _k2;
