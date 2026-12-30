@@ -1,7 +1,7 @@
 #include "SistemaSolidoRigido.h"
 
 SistemaSolidoRigido::SistemaSolidoRigido(PxPhysics* physics, PxScene* scene) : _u(-1.0f, 1.0f), 
-	_viento(VientoSR(Vector3D(), Vector3D(), Vector3(), 1.f)), _torbellino(TorbellinoSR(Vector3D(), Vector3(), 1.f, 1.f))
+	_viento(VientoSR(Vector3D(), Vector3(), 1.f)), _torbellino(TorbellinoSR(Vector3(), 1.f, 1.f))
 {
 	_physics = physics;
 	_scene = scene;

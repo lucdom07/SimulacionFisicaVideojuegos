@@ -1,16 +1,17 @@
 #include "SolidRigidGenerator.h"
 
-SolidRigidGenerator::SolidRigidGenerator(PxPhysics* physics, PxScene* scene) : _u(-1.0f, 1.0f)
+SolidRigidGenerator::SolidRigidGenerator(PxPhysics* physics, PxScene* scene, 
+	Vector3 origin, Vector3 meanVel, float freq, float dens) : _u(-1.0f, 1.0f)
 {
 	_physics = physics;
 	_scene = scene;
 
-	_frecuencia = 1.0f;
+	_frecuencia = freq;
 	_tiempoDesdeUltimo = 0.0f;
-	_densidad = 1.0f;
+	_densidad = dens;
 
-	_origen = Vector3(0.0f, 20.0f, 0.0f);
-	_velocidadMedia = Vector3(0.0f, 0.0f, 0.0f);
+	_origen = origin;
+	_velocidadMedia = meanVel;
 }
 
 void SolidRigidGenerator::setDensidad(float densidad)
@@ -53,7 +54,6 @@ SolidoRigido* SolidRigidGenerator::crearCajaDinamica(PxPhysics* physics, PxScene
 	PxRigidBodyExt::updateMassAndInertia(*actor, densidad);
 	actor->setActorFlag(PxActorFlag::eDISABLE_GRAVITY, true); // Si queremos usar la nuestra desactivar
 	scene->addActor(*actor);
-
 	// Generamos un renderizado visual del SR dentro de nuestro espacio de renderizado.
 	RenderItem* ri = new RenderItem(forma, actor, color);
 	return new SolidoRigido(actor, ri, "caja", vidaMax);

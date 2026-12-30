@@ -1,5 +1,6 @@
 #pragma once
 #include "SolidRigidScene.h"
+class GeneradorFuerzaSR;
 class AestheticSRScene :
     public SolidRigidScene
 {
@@ -8,7 +9,6 @@ public:
     AestheticSRScene();
     ~AestheticSRScene() {};
 
-    void init(PxPhysics* physics, PxScene* scene) override;
     void start() override;
     void update(float t) override;
     void cleanup() override;
@@ -18,5 +18,7 @@ private:
 
     SolidRigidSystem* _sistema;
     SolidoRigido* _suelo;
+
+    std::vector<GeneradorFuerzaSR*> _SRforces;
 };
 

@@ -5,12 +5,15 @@ SolidRigidSystem::SolidRigidSystem(PxPhysics* physics, PxScene* scene)
 {
 	_physics = physics;
 	_scene = scene;
+	_registro = RegistroFuerzasSR();
 }
 
 SolidRigidSystem::~SolidRigidSystem()
 {
 	for (auto s : _solidos) delete s;
 	_solidos.clear();
+	for (auto g : _gens) delete g;
+	_gens.clear();
 }
 
 void SolidRigidSystem::update(float t)

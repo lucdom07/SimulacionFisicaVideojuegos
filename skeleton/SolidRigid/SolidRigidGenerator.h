@@ -5,7 +5,8 @@
 class SolidRigidGenerator
 {
 public:
-	SolidRigidGenerator(PxPhysics* physics, PxScene* scene);
+	SolidRigidGenerator(PxPhysics* physics, PxScene* scene, 
+						Vector3 origin = Vector3(), Vector3 meanVel = Vector3(), float freq = 1.f, float dens = 1.f);
 	~SolidRigidGenerator() {};
 
 	bool isActive() { return _active; };

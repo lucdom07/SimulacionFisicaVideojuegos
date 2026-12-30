@@ -68,7 +68,7 @@ public:
 		Vector3D thisDim = getDimensions();
 		Vector3D otherDim = other->getDimensions();
 		Vector3 thisPos = transform->p;
-		Vector3 otherPos = other->transform->p;
+		Vector3 otherPos = (other->transform) ? other->transform->p : other->actor->getGlobalPose().p;
 		return thisPos.x < otherPos.x + otherDim.x && otherPos.x < thisPos.x + thisDim.x &&
 			thisPos.y < otherPos.y + otherDim.y && otherPos.y < thisPos.y + thisDim.y &&
 			thisPos.z < otherPos.z + otherDim.z && otherPos.z < thisPos.z + thisDim.z;

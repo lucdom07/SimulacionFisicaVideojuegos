@@ -1,14 +1,19 @@
 #include "TorbellinoSR.h"
 
-TorbellinoSR::TorbellinoSR(Vector3D dimArea, Vector3 centro, float intensidad, float k1, float k2)
+TorbellinoSR::TorbellinoSR(Vector3 centro, float intensidad, float k1, Vector3D dimArea, float k2)
 {
 	_centro = centro;
 	_intensidad = intensidad;
 	_k1 = k1;
 	_k2 = k2;
 	_windTrans = physx::PxTransform(Vector3(centro));
-	physx::PxShape* shape = CreateShape(physx::PxBoxGeometry(Vector3(dimArea)));
-	_renderItem = new RenderItem(shape, &_windTrans, Vector4(0.f, 0.f, 0.f, 0.f));
+	if (dimArea.magnitude() <= 0.01f) {
+		_renderItem = nullptr;
+	}
+	else {
+		physx::PxShape* shape = CreateShape(physx::PxBoxGeometry(Vector3(dimArea)));
+		_renderItem = new RenderItem(shape, &_windTrans, Vector4(0.f, 0.f, 0.f, 0.f));
+	}
 }
 
 TorbellinoSR::~TorbellinoSR() {
@@ -18,7 +23,7 @@ TorbellinoSR::~TorbellinoSR() {
 void TorbellinoSR::updateForce(SolidoRigido* solido)
 {
 	// Si el sólido rígido no está en el área del torbellino, no se aplica la fuerza
-	if (!_renderItem->checkCollision(solido->getRenderItem())) return;	
+	if (_renderItem && solido->getRenderItem() && !_renderItem->checkCollision(solido->getRenderItem())) return;
 	
 	physx::PxRigidDynamic* rb = solido->comprobarDinamico();
 	Vector3 solPos = solido->getPosicion();

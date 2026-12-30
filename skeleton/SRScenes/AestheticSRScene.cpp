@@ -1,4 +1,7 @@
 #include "AestheticSRScene.h"
+#include "../SolidRigid/SolidRigidGenerator.h"
+#include "../Practica5/TorbellinoSR.h"
+#include "../Practica5/VientoSR.h"
 
 AestheticSRScene::AestheticSRScene()
 {
@@ -6,14 +9,16 @@ AestheticSRScene::AestheticSRScene()
 	_suelo = nullptr;
 }
 
-void AestheticSRScene::init(PxPhysics* physics, PxScene* scene)
-{
-	SolidRigidScene::init(physics, scene);
-	_sistema = new SolidRigidSystem(physics, scene);
-}
-
 void AestheticSRScene::start() {
+	_sistema = new SolidRigidSystem(_physics, _scene);
 	_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
+	_sistema->addGenerator(new SolidRigidGenerator(_physics, _scene, Vector3(), Vector3(0, 0, 0), 0.2f));
+	TorbellinoSR* t = new TorbellinoSR(Vector3(-50, 0, 0), 2.f, 1.f, Vector3D(1000.f, 1500.f, 1000.f));
+	_sistema->addForce(t);
+	_SRforces.push_back(t);
+	VientoSR* v = new VientoSR(Vector3(), Vector3(-20.f, 0.f, 0.f), 10.f, Vector3D(100.f, 50.f, 50.f));
+	_sistema->addForce(v);
+	_SRforces.push_back(v);
 }
 
 void AestheticSRScene::update(float t)
@@ -26,20 +31,17 @@ void AestheticSRScene::cleanup()
 {
 	delete _sistema; _sistema = nullptr;
 	delete _suelo; _suelo = nullptr;
+	for (auto f : _SRforces) delete f;
+	_SRforces.clear();
 }
 
 void AestheticSRScene::keyPress(unsigned char key)
 {
 	switch (toupper(key)) {
-	case 'Y':
-		_active = !_active;
-		break;
 	case '0':
 		if (!_active) break;
-		delete _sistema;
-		delete _suelo;
-		_sistema = new SolidRigidSystem(_physics, _scene);
-		_suelo = nullptr;
+		cleanup();
+		start();
 		break;
 	default:
 		break;
