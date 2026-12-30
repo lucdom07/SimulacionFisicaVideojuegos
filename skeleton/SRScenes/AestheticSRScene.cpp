@@ -11,7 +11,7 @@ AestheticSRScene::AestheticSRScene()
 
 void AestheticSRScene::start() {
 	_sistema = new SolidRigidSystem(_physics, _scene);
-	_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, 0.0f, 0.0f)), Vector3(20.0f, 0.5f, 20.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
+	_suelo = createFloor(_physics, _scene, PxTransform(Vector3(0.0f, -1.0f, 0.0f)), Vector3(500.0f, 0.5f, 500.0f), Vector4(0.6f, 0.6f, 0.6f, 1.0f));
 	_sistema->addGenerator(new SolidRigidGenerator(_physics, _scene, Vector3(), Vector3(0, 0, 0), 0.2f));
 	TorbellinoSR* t = new TorbellinoSR(Vector3(-50, 0, 0), 2.f, 1.f, Vector3D(1000.f, 1500.f, 1000.f));
 	_sistema->addForce(t);
