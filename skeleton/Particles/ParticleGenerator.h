@@ -29,7 +29,6 @@ protected:
 	int meanParts;
 	int varParts;
 	float emitRadius;
-	float screenSizeFactor;
 
 	physx::PxTransform emitTrans;
 };

@@ -352,6 +352,7 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="SolidRigid\SolidRigidGenerator.h" />
     <ClInclude Include="SolidRigid\SolidRigidSystem.h" />
+    <ClInclude Include="SolidRigid\SRGenConfig.h" />
     <ClInclude Include="SRScenes\AestheticSRScene.h" />
     <ClInclude Include="SRScenes\SolidRigidScene.h" />
     <ClInclude Include="UI.h" />

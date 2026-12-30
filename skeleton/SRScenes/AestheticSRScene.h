@@ -14,10 +14,11 @@ public:
     void cleanup() override;
     void keyPress(unsigned char key) override;
 private:
-    SolidoRigido* createFloor(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, Vector4 color);
+    SolidoRigido* createStaticSR(PxPhysics* physics, PxScene* scene, PxTransform pose, Vector3 mitades, Vector4 color);
 
     SolidRigidSystem* _sistema;
     SolidoRigido* _suelo;
+    SolidoRigido* _quat;
 
     std::vector<GeneradorFuerzaSR*> _SRforces;
 };

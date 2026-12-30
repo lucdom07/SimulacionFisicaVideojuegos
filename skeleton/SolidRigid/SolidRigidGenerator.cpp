@@ -1,17 +1,10 @@
 #include "SolidRigidGenerator.h"
 
-SolidRigidGenerator::SolidRigidGenerator(PxPhysics* physics, PxScene* scene, 
-	Vector3 origin, Vector3 meanVel, float freq, float dens) : _u(-1.0f, 1.0f)
+SolidRigidGenerator::SolidRigidGenerator(PxPhysics* physics, PxScene* scene, SRGenConfig& config) : _u(-1.0f, 1.0f), _physics(physics),
+_scene(scene), _frecuencia(config.genTime), _tiempoDesdeUltimo(0.0f), _densidad(config.density), _massSR(config.mass),_meanSR(config.meanSR),
+_varSR(config.varSR), _emitRadius(config.emitRadius), _origen(config.origin), _dimSR(config.dim),
+_distribType(config.distribType), _gaussian(config.gaussian), _uniform(config.uniform)
 {
-	_physics = physics;
-	_scene = scene;
-
-	_frecuencia = freq;
-	_tiempoDesdeUltimo = 0.0f;
-	_densidad = dens;
-
-	_origen = origin;
-	_velocidadMedia = meanVel;
 }
 
 void SolidRigidGenerator::setDensidad(float densidad)
@@ -23,24 +16,38 @@ SolidoRigido* SolidRigidGenerator::updateGenerator(float t) {
 	_tiempoDesdeUltimo += t;
 	if (_active && _tiempoDesdeUltimo > _frecuencia) {
 		_tiempoDesdeUltimo = 0.0f;
-		return generadorSR();
+		return gaussianGenSR();
 	}
 	return nullptr;
 }
 
-SolidoRigido* SolidRigidGenerator::generadorSR()
+SolidoRigido* SolidRigidGenerator::gaussianGenSR()
 {
-	// Probad a cambiar estas dos constantes para ver como afecta.
-	const float media = 0.0f;
-	const float desviacion = 2.0f;
-	std::normal_distribution<float> gauss(media, desviacion);
+	std::normal_distribution<float> posDistrib(0.f, _emitRadius);
 
-	Vector3 pos = _origen + Vector3(_u(_rng), 0.0f, _u(_rng)) * 5.0f;
-	Vector3 vel = _velocidadMedia + Vector3(gauss(_rng), gauss(_rng), gauss(_rng));
-	Vector4 color(0.2f, 0.6f, 1.0f, 1.0f);
+	Vector3 pos = _origen + Vector3(posDistrib(_rng), 0.0f, posDistrib(_rng));
 
-	SolidoRigido* nuevo = crearCajaDinamica(_physics, _scene, PxTransform(pos), Vector3(1.0f, 1.0f, 1.0f), _densidad, color, 15.0f);
-	nuevo->comprobarDinamico()->setLinearVelocity(vel);
+	std::normal_distribution<float> dirXDistrib(_gaussian.meanDir.x, _gaussian.stddevDir.x);
+	std::normal_distribution<float> dirYDistrib(_gaussian.meanDir.y, _gaussian.stddevDir.y);
+	std::normal_distribution<float> dirZDistrib(_gaussian.meanDir.z, _gaussian.stddevDir.z);
+	Vector3D dir(dirXDistrib(_rng), dirYDistrib(_rng), dirZDistrib(_rng));
+
+	std::normal_distribution<float> velDistrib(_gaussian.meanVel, _gaussian.stddevVel);
+	std::normal_distribution<float> lifeDistrib(_gaussian.meanLife, _gaussian.stddevLife);
+	float life = lifeDistrib(_rng);
+	if (life < 0) life = 0.1f;
+	std::normal_distribution<float> colorRDistrib(_gaussian.meanColorR, _gaussian.stddevColorR);
+	float r = colorRDistrib(_rng);
+	if (r < 0) r = 0.01f;
+	std::normal_distribution<float> colorGDistrib(_gaussian.meanColorG, _gaussian.stddevColorG);
+	float g = colorGDistrib(_rng);
+	if (g < 0) g = 0.01f;
+	std::normal_distribution<float> colorBDistrib(_gaussian.meanColorB, _gaussian.stddevColorB);
+	float b = colorBDistrib(_rng);
+	if (b < 0) b = 0.01f;
+
+	SolidoRigido* nuevo = crearCajaDinamica(_physics, _scene, PxTransform(pos), _dimSR, _densidad, Vector4(r, g, b, 1.f), life);
+	nuevo->comprobarDinamico()->setLinearVelocity(Vector3(dir.normalize()) * velDistrib(_rng));
 
 	return nuevo;
 }
