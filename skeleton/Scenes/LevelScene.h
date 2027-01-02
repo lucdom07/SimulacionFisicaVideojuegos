@@ -34,7 +34,7 @@ public:
     }
 
     void keyPress(unsigned char key, const physx::PxTransform& camera) override {
-
+        
     }
 
     void cleanup() override {

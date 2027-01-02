@@ -5,7 +5,7 @@
 #include "./Scenes/LevelScene.h"
 
 void UI::draw() {
-    ImGui::Begin("My DearImGui Window");
+    ImGui::Begin("BioCleanup");
     ImGui::Text("Condiciones ambientales");
     if (ImGui::SliderFloat("Oxígeno", &mScene->getAmbience().oxygen, 0.f, 100.f)) {
         mScene->checkNewAmbience();

@@ -26,7 +26,9 @@ public:
     }
 
     void keyPress(unsigned char key, const physx::PxTransform& camera) override {
-        LevelScene::keyPress(key, camera);
+        if (key == 'p' || key == 'P') {
+            mOrgSys[0]->setParticleGenState(mOrgGens[0], true);
+        }
     }
 
     void cleanup() override {
