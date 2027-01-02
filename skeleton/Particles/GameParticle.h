@@ -7,6 +7,10 @@ class GameParticle :
     public Particle
 {
 public:
+
+    enum OrganismType { PSEUDOMONAS, IDEONELLA, BACT_DESNIT };
+    enum PollutantType { DIESEL, PLASTICO, NITRATOS };
+
     GameParticle() : Particle(), mHealth(0), mAttack(0) {};
 
     int getHealth() { return mHealth; };

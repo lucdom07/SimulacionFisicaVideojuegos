@@ -18,12 +18,15 @@ void UI::draw() {
         }
     }
     
-    if (orgSys["Bacteria"].second->isActive()) {
-        Vector3& pos = orgSys["Bacteria"].second->getEmitPos();
-        static float dragPos[2] = { pos.x, pos.z };
-        ImGui::DragFloat2("Posición generación de bacterias", dragPos, 0.2f, -300.f, 300.f);
-        pos.x = dragPos[0];
-        pos.z = dragPos[1];
+    for (auto [name, org] : orgSys) {
+        if (orgSys[name].second->isActive()) {
+            Vector3& pos = orgSys[name].second->getEmitPos();
+            static float dragPos[2] = { pos.x, pos.z };
+            std::string label = "Posición generación de " + name;
+            ImGui::DragFloat2(label.c_str(), dragPos, 0.2f, -300.f, 300.f);
+            pos.x = dragPos[0];
+            pos.z = dragPos[1];
+        }
     }
     ImGui::End();
 }

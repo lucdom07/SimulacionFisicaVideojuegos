@@ -1,21 +1,21 @@
 #include "ParticleSystem.h"
+#include <iostream>
 #include "ParticleGenerator.h"
 #include "Particle.h"
 #include "Organism.h"
 #include "Pollutant.h"
 #include "../ForceRegistry.h"
-#include <iostream>
 
-ParticleSystem::ParticleSystem(ParticleType type) : fReg(new ForceRegistry())
+ParticleSystem::ParticleSystem(ParticleType type, GameParticle::PollutantType polType, GameParticle::OrganismType orgType) : fReg(new ForceRegistry())
 {
 	if (type == ORGANISM) {
 		for (int i = 0; i < N_PARTS; i++) {
-			particles.push_back(new Organism());
+			particles.push_back(new Organism(orgType, polType));
 		}
 	}
 	else if (type == POLLUTANT) {
 		for (int i = 0; i < N_PARTS; i++) {
-			particles.push_back(new Pollutant());
+			particles.push_back(new Pollutant(polType));
 		}
 	}
 	else {

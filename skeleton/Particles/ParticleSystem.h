@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include "GameParticle.h"
+
 class ParticleGenerator;
 class Particle;
 class ForceRegistry;
@@ -11,7 +13,7 @@ class ParticleSystem
 {
 public:
 	enum ParticleType { DEFAULT, ORGANISM, POLLUTANT };
-	ParticleSystem(ParticleType type = DEFAULT);
+	ParticleSystem(ParticleType type = DEFAULT, GameParticle::PollutantType polType = GameParticle::DIESEL, GameParticle::OrganismType orgType = GameParticle::PSEUDOMONAS);
 	~ParticleSystem();
 
 	std::vector<Particle*>& getParticles() { return particles; };

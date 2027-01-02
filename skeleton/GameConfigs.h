@@ -66,12 +66,12 @@ namespace gameConfigs
 			1.f, // desviación tiempo de vida
 			1.f, // media tamaño
 			0.1f, // desviación tamaño
-			0.01f, // media color rojo
-			0.01f, // desviación color rojo
-			0.01f, // media color verde
-			0.01f, // desviación color verde
-			0.01f, // media color azul
-			0.01f, // desviación color azul
+			0.001f, // media color rojo
+			0.001f, // desviación color rojo
+			0.001f, // media color verde
+			0.001f, // desviación color verde
+			0.001f, // media color azul
+			0.001f, // desviación color azul
 			1, // media salud
 			0.1 // desviación salud
 		},

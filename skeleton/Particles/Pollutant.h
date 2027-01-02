@@ -8,6 +8,9 @@ class Pollutant :
     public GameParticle
 {
 public:
-    Pollutant() : GameParticle() {};
+    Pollutant(PollutantType type) : GameParticle(), mType(type) {};
+    PollutantType getType() { return mType; };
+private:
+    PollutantType mType;
 };
 

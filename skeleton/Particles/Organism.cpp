@@ -5,7 +5,7 @@
 void Organism::onCollision(Particle* other) {
 	if (mCanEat) {
 		Pollutant* p = static_cast<Pollutant*>(other);
-		p->receiveDamage(mAttack);
+		if (p->getType() == mTarget) p->receiveDamage(mAttack);
 	}
 }
 
